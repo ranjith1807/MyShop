@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+    <link rel="stylesheet" href="profile.css">
+</head>
+<body>
+    <main class="profile-container">
+        <h2>My Profile</h2>
+        <div class="profile-card">
+            <form id="profile-form">
+                <div class="input-group">
+                    <label for="firstName">First Name</label>
+                    <input type="text" id="firstName" required>
+                </div>
+                <div class="input-group">
+                    <label for="lastName">Last Name</label>
+                    <input type="text" id="lastName" required>
+                </div>
+                <p id="errorprofile"></p>
+                <p id="successprofile"></p>
+                <button type="submit" id="updateProfile">Update</button>
+                <hr class="divider">
+                <h3>Change Password</h3>
+                
+                <div class="input-group">
+                    <label for="oldPassword">Old Password</label>
+                    <input type="password" id="oldPassword" placeholder="current password">
+                </div>
+                <div class="input-group">
+                    <label for="newPassword">New Password</label>
+                    <input type="password" id="newPassword" placeholder="New Password">
+                </div>
+                <div class="input-group">
+                    <label for="confrimPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" placeholder="Confirm Password">
+                </div>
+                
+                <p id="error"></p>
+                <p id="success"></p>
+                
+                <button type="submit" id="updatePassword">Update</button>
+            </form>
+        </div>
+    </main>
+
+    <script src="profile.js"></script>
+</body>
+</html>

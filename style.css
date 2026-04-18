@@ -1,0 +1,136 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background-color: #f5f5f5;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden; /* Prevents scrollbars during animations */
+}
+
+/* --- 1. PAGE LOAD ANIMATIONS --- */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+h1 {
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+#container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1000px;
+  padding: 40px;
+  gap: 50px;
+}
+
+.left-section, .right-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Staggered loading: delays the left and right sections slightly */
+.left-section {
+  opacity: 0;
+  animation: fadeInUp 0.8s ease-out 0.2s forwards;
+}
+
+.right-section {
+  opacity: 0;
+  animation: fadeInUp 0.8s ease-out 0.4s forwards;
+}
+
+/* --- 2. BUTTON INTERACTION EFFECTS --- */
+.btn {
+  display: inline-block;
+  text-align: center;
+  width: 100%;
+  max-width: 300px;
+  padding: 12px;
+  background-color: #000;
+  color: #fff;
+  text-decoration: none;
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-bottom: 15px;
+  font-weight: 500;
+  
+  /* Upgraded transition for smooth hovering */
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.btn:hover {
+  background-color: #222;
+  transform: translateY(-4px); /* Lifts the button up */
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2); /* Casts a shadow below it */
+}
+
+.btn:active {
+  transform: translateY(0); /* Presses the button down when clicked */
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* --- 3. HERO IMAGE EFFECTS --- */
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-12px); /* Floats up */
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  
+  /* Adds the continuous float animation */
+  animation: float 6s ease-in-out infinite;
+  transition: transform 0.4s ease;
+}
+
+/* Optional: Slight zoom when the user hovers over the image */
+.right-section:hover img {
+  transform: scale(1.03);
+  animation-play-state: paused; /* Stops floating while hovering */
+}
+
+/* --- MOBILE RESPONSIVENESS --- */
+@media (max-width: 768px) {
+  #container {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .left-section {
+    align-items: center;
+  }
+}

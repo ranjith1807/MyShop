@@ -1,0 +1,278 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background-color: #ffffff;
+}
+
+a {
+  color: white;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+/* --- NAVBAR --- */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: white;
+  position: sticky;
+  z-index: 100;
+  top: 0;
+  height: 70px; /* Fixed height for exact alignment */
+  background-color: #000000;
+  border-bottom: 1px solid #333;
+  padding: 0 2rem;
+}
+
+nav .brand a {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+nav .nav-items a {
+  margin-left: 2rem;
+  font-size: 0.9rem;
+}
+
+main {
+  display: flex;
+  align-items: flex-start; 
+  min-height: calc(100vh - 70px);
+}
+
+aside {
+  flex: 0 0 240px; 
+  background-color: #000000;
+  color: white;
+  position: sticky;
+  top: 70px; 
+  height: calc(100vh - 70px);
+  overflow-y: auto; 
+  border-right: 1px solid #333;
+  scrollbar-width: none; 
+  -ms-overflow-style: none;
+}
+
+
+.sidebar-content {
+  padding: 1.5rem;
+}
+
+aside section {
+  padding-bottom: 1.5rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid #333;
+}
+
+aside section:last-of-type {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+aside section h3 {
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+
+aside section li {
+  margin-bottom: 0.8rem;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+}
+
+aside section input[type="checkbox"] {
+ appearance: none;
+  width: 16px;
+  height: 16px;
+  border: 1px solid #fff;
+  border-radius: 2px;
+  margin-right: 10px;
+  cursor: pointer;
+  background-color: transparent;
+  
+  position: relative; 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+aside section input[type="checkbox"]:checked {
+  background-color:lightskyblue;
+}
+aside section input[type="checkbox"]:checked::after {
+  content: "";
+  position: absolute;
+  width: 4px;
+  height: 8px;
+  border: solid #000; 
+  border-width: 0 2px 2px 0; 
+  transform: rotate(45deg); 
+  margin-bottom: 2px;
+}
+
+aside section label {
+  cursor: pointer;
+}
+
+
+input[type="range"] {
+  width: 100%;
+  cursor: pointer;
+}
+datalist {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  margin-top: 5px;
+}
+
+
+.apply-btn {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  background-color: transparent;
+  color: white;
+  border: 1px solid white;
+  cursor: pointer;
+  font-family: "Inter", sans-serif;
+  transition: all 0.2s;
+}
+
+.apply-btn:hover {
+  background-color: white;
+  color: black;
+}
+
+
+main-content {
+  flex: 1;
+  padding: 2rem;
+  width: 100%;
+}
+
+main-content input[type="text"] {
+  padding: 1rem;
+  width: 100%;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  margin-bottom: 1.5rem;
+  outline: none;
+}
+
+.filters {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.filter {
+  flex: 1;
+  text-align: center;
+  padding: 0.75rem 1rem;
+  border: 1px solid #000;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.2s;
+}
+
+.filter.active {
+  background-color: #000;
+  color: #fff;
+}
+
+
+#product-container section {
+  margin-bottom: 3rem;
+}
+
+#product-container h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+
+.items {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+.item {
+  border: 1px solid #e0e0e0;
+  display: flex;
+  flex-direction: column;
+}
+
+.item img {
+  width: 100%;
+  height: 250px;
+  object-fit: contain;
+  padding: 1rem;
+  background-color: #f9f9f9;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.info {
+  padding: 1rem;
+  flex-grow: 1;
+}
+
+.info .title {
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+  line-height: 1.4;
+}
+
+.info .row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.colors {
+  display: flex;
+  align-items: center;
+  font-size: 0.85rem;
+  margin-bottom: 0.5rem;
+}
+
+.circle {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-left: 6px;
+  border: 1px solid #ccc;
+}
+
+.add-to-cart-btn {
+  width: 100%;
+  padding: 1rem;
+  background-color: #000;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 0.9rem;
+  transition: background-color 0.2s;
+}
+
+.add-to-cart-btn:hover {
+  background-color: #333;
+}
